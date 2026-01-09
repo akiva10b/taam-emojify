@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sefaria Trop → Emoji Tables</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Frank+Ruhl+Libre:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+    :root {
+      --sefaria-900: #0b2b45;
+      --sefaria-700: #0e5f95;
+      --sefaria-600: #1479b8;
+      --sefaria-500: #1b8fd6;
+      --sefaria-200: #cfe7f7;
+      --sefaria-100: #e8f3fb;
+      --ink: #0c1c28;
+      --ink-soft: #3a4a57;
+      --card: #ffffff;
+      --shadow: 0 18px 40px rgba(15, 47, 71, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(140deg, #f6f1eb 0%, #f8fbff 48%, #e8f3fb 100%);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(27, 143, 214, 0.14), transparent 45%),
+        radial-gradient(circle at 86% 14%, rgba(247, 179, 72, 0.16), transparent 40%),
+        radial-gradient(circle at 70% 84%, rgba(14, 95, 149, 0.12), transparent 40%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      padding: 32px clamp(18px, 4vw, 56px) 64px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: 32px;
+    }
+
+    .hero {
+      display: grid;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--sefaria-700);
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(28px, 4vw, 44px);
+      margin: 8px 0 10px;
+      color: var(--sefaria-900);
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--ink-soft);
+      max-width: 48ch;
+      margin: 0 0 18px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      background: var(--sefaria-100);
+      color: var(--sefaria-700);
+      border: 1px solid var(--sefaria-200);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, #ffffff, #f1f7fc);
+      border: 1px solid var(--sefaria-200);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(20, 121, 184, 0.12), transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-card h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: var(--sefaria-900);
+    }
+
+    .steps {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-soft);
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .main-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(13, 79, 120, 0.08);
+      animation: rise 0.6s ease both;
+    }
+
+    .controls-card { animation-delay: 0.06s; }
+    .output-card { animation-delay: 0.12s; }
+
+    .card-header h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: var(--sefaria-900);
+    }
+
+    .hint {
+      color: var(--ink-soft);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .field-grid {
+      display: grid;
+      gap: 14px;
+      margin: 18px 0 10px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .label-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--sefaria-900);
+    }
+
+    .field .hint {
+      font-size: 13px;
+    }
+
+    .field input,
+    .field textarea {
+      font: inherit;
+      font-weight: 400;
+      background: #f8fbff;
+      border: 1px solid #cfe2f1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--ink);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--sefaria-500);
+      box-shadow: 0 0 0 3px rgba(27, 143, 214, 0.2);
+      background: #ffffff;
+    }
+
+    .field textarea {
+      min-height: 220px;
+      resize: vertical;
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0 18px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    button:active { transform: translateY(1px); }
+
+    button.primary {
+      background: var(--sefaria-600);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(20, 121, 184, 0.25);
+    }
+
+    button.primary:hover { background: var(--sefaria-700); }
+
+    button.secondary {
+      background: #eef6fb;
+      color: var(--sefaria-900);
+      border: 1px solid var(--sefaria-200);
+    }
+
+    button.secondary:hover { background: #e3f0f9; }
+
+    button.ghost {
+      background: transparent;
+      color: var(--sefaria-700);
+      border: 1px dashed rgba(14, 95, 149, 0.4);
+    }
+
+    button.ghost:hover { background: rgba(14, 95, 149, 0.08); }
+
+    .error {
+      margin-top: 8px;
+      background: #fff2f2;
+      border: 1px solid #f4b6b6;
+      color: #8a1f1f;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+
+    .error:empty { display: none; }
+
+    .output-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .output-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .output-head h2 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--sefaria-900);
+    }
+
+    .status {
+      font-size: 13px;
+      color: var(--sefaria-700);
+      background: var(--sefaria-100);
+      border: 1px solid var(--sefaria-200);
+      padding: 6px 10px;
+      border-radius: 999px;
+      min-height: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    .status:empty { display: none; }
+
+    .copy-msg {
+      color: var(--sefaria-700);
+      font-size: 13px;
+    }
+
+    .small {
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .out {
+      display: grid;
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .pasuk {
+      border: 1px solid #d8e8f5;
+      border-radius: 16px;
+      padding: 14px;
+      background: #fbfdff;
+      box-shadow: 0 8px 20px rgba(13, 66, 100, 0.08);
+    }
+
+    .pasuk-title {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pasuk-title strong { color: var(--sefaria-900); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      direction: rtl;
+    }
+
+    td {
+      border: 1px solid #dbe8f2;
+      padding: 10px 8px;
+      vertical-align: top;
+      word-break: break-word;
+      background: #ffffff;
+    }
+
+    tr:nth-child(1) td {
+      font-family: "Frank Ruhl Libre", "Times New Roman", serif;
+      font-size: 18px;
+      color: #0c1c28;
+      background: #fdfefe;
+    }
+
+    tr:nth-child(2) td {
+      text-align: center;
+      font-size: 20px;
+      background: #f1f7fc;
+    }
+
+    code {
+      background: #eaf2f8;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(14, 95, 149, 0.2);
+      border-top-color: var(--sefaria-600);
+      border-radius: 999px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (min-width: 900px) {
+      .hero { grid-template-columns: 1.4fr 0.9fr; }
+    }
+
+    @media (min-width: 980px) {
+      .main-grid { grid-template-columns: 1.05fr 1.35fr; }
+    }
+
+    @media (min-width: 640px) {
+      .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Sefaria Blue Toolkit</div>
+        <h1>Sefaria Trop → Emoji Tables</h1>
+        <p class="hero-sub">
+          Convert trope-marked Hebrew verses into emoji-aligned tables. Fetch a range from Sefaria,
+          tune the emoji mapping, and render clean, classroom-ready outputs.
+        </p>
+        <div class="hero-meta">
+          <span class="pill">Range Fetch</span>
+          <span class="pill">RTL Hebrew</span>
+          <span class="pill">Custom Emoji Map</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Quick Start</h3>
+        <ol class="steps">
+          <li>Enter a start and end ref (inclusive).</li>
+          <li>Fetch a range and review the pasuk cards.</li>
+          <li>Adjust emoji per taam and re-render.</li>
+        </ol>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="card controls-card">
+        <div class="card-header">
+          <h2>Inputs</h2>
+          <p class="hint">
+            Enter a <strong>start ref</strong> and <strong>end ref</strong> (inclusive).
+            Example: <code>Exodus 10:1</code> to <code>Exodus 10:3</code>.
+          </p>
+        </div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span class="label-title">Start Ref</span>
+            <input id="startRef" type="text" placeholder="Exodus 10:1" />
+          </label>
+          <label class="field">
+            <span class="label-title">End Ref</span>
+            <input id="endRef" type="text" placeholder="Exodus 10:3" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="fetchBtn" class="primary">Fetch from Sefaria</button>
+          <button id="renderBtn" type="button" class="secondary">Render Current Text</button>
+          <button id="loadDefaultsBtn" type="button" class="ghost">Reset Emoji Defaults</button>
+        </div>
+
+        <label class="field">
+          <span class="label-title">Emoji config (JSON: taamName → emoji)</span>
+          <span class="hint">Edit emojis per taam. Any taam not listed will use <code>DEFAULT</code>.</span>
+          <textarea id="config"></textarea>
+        </label>
+
+        <div id="err" class="error"></div>
+      </section>
+
+      <section class="card output-card">
+        <div class="output-head">
+          <div>
+            <h2>Rendered Pasukim</h2>
+            <div class="small">Tables show words first, then emoji per taam.</div>
+          </div>
+          <div class="output-actions">
+            <button id="copyBtn" class="secondary" type="button">Copy Tables</button>
+            <span id="status" class="status"></span>
+            <span id="copyMsg" class="copy-msg"></span>
+          </div>
+        </div>
+        <div class="out" id="out"></div>
+      </section>
+    </main>
+  </div>
+
+<script>
+/**
+ * Sefaria endpoints:
+ * - /api/texts/<REF>?lang=he&context=0
+ * - /api/texts/<START>-<END>?lang=he&context=0  (range)
+ *
+ * We'll fetch the range in one call when possible.
+ */
+
+// --- Trop mapping (Unicode -> common English names)
+const TAAM_BY_CODEPOINT = new Map([
+  ["\u0591", "Etnahta"],
+  ["\u0592", "Segol"],
+  ["\u0593", "Shalshelet"],
+  ["\u0594", "Zakef Katan"],
+  ["\u0595", "Zakef Gadol"],
+  ["\u0596", "Tipcha"],
+  ["\u0597", "Revii"],
+  ["\u0598", "Zarqa"],
+  ["\u0599", "Pashta"],
+  ["\u059A", "Yetiv"],
+  ["\u059B", "Tevir"],
+  ["\u059C", "Geresh"],
+  ["\u059D", "Geresh Muqdam"],
+  ["\u059E", "Gershayim"],
+  ["\u059F", "Qarney Para"],
+  ["\u05A0", "Telisha Gedola"],
+  ["\u05A1", "Pazer"],
+  ["\u05A2", "Atnah Hafukh"],
+  ["\u05A3", "Munach"],
+  ["\u05A4", "Mahpach"],
+  ["\u05A5", "Mercha"],
+  ["\u05A6", "Mercha Kefula"],
+  ["\u05A7", "Darga"],
+  ["\u05A8", "Kadma"],
+  ["\u05A9", "Telisha Ketana"],
+  ["\u05AA", "Yerah Ben Yomo"],
+  ["\u05AB", "Ole"],
+  ["\u05AC", "Iluy"],
+  ["\u05AD", "Dehi"],
+  ["\u05AE", "Zinor"],
+  ["\u05AF", "Masora Circle"],
+  ["\u05C3", "Sof Pasuk"], // ׃
+]);
+
+function isTaamChar(ch) {
+  const cp = ch.codePointAt(0);
+  return (cp >= 0x0591 && cp <= 0x05AF) || cp === 0x05C3;
+}
+
+function getFirstTaam(word) {
+  for (const ch of word) {
+    if (isTaamChar(ch)) {
+      return { taamName: TAAM_BY_CODEPOINT.get(ch) || "UNKNOWN", taamChar: ch };
+    }
+  }
+  return { taamName: null, taamChar: null };
+}
+
+function loadConfig(jsonText) {
+  let cfg;
+  try { cfg = JSON.parse(jsonText); }
+  catch (e) {
+    throw new Error("Config JSON is invalid. Fix the JSON and try again.\n\n" + e.message);
+  }
+  if (typeof cfg !== "object" || cfg === null || Array.isArray(cfg)) {
+    throw new Error("Config must be a JSON object like {\"Munach\":\"👉\", \"DEFAULT\":\"\"}.");
+  }
+  if (!("DEFAULT" in cfg)) {
+    throw new Error("Config must include a DEFAULT key, e.g. \"DEFAULT\": \"\" (or \"❓\").");
+  }
+  return cfg;
+}
+
+function setStatus(msg, spinning=false) {
+  const el = document.getElementById("status");
+  el.innerHTML = spinning ? `<span class="spinner"></span> ${msg}` : msg;
+}
+
+function clearOutput() {
+  document.getElementById("out").innerHTML = "";
+  document.getElementById("err").textContent = "";
+}
+
+function normalizeRefForUrl(ref) {
+  // Sefaria expects spaces as underscores in the URL path.
+  // We'll also encode it for safety.
+  return encodeURIComponent(ref.trim().replace(/\s+/g, "_"));
+}
+
+async function fetchHebrewRange(startRef, endRef) {
+  const start = startRef.trim();
+  const end = endRef.trim();
+  if (!start || !end) throw new Error("Please fill in both Start Ref and End Ref.");
+
+  // Range ref syntax for Sefaria: "Exodus.10.1-Exodus.10.3" or "Exodus 10:1-3".
+  // We'll build "start-end" and let Sefaria parse it.
+  const rangeRef = `${start}-${end}`;
+  const url = `https://www.sefaria.org/api/texts/${normalizeRefForUrl(rangeRef)}?lang=he&context=0&commentary=0&pad=0`;
+
+  const res = await fetch(url, { method: "GET" });
+  if (!res.ok) {
+    const txt = await res.text().catch(() => "");
+    throw new Error(`Sefaria request failed (${res.status}).\n${txt}`);
+  }
+  const data = await res.json();
+
+  // data.he is usually:
+  // - string (single)
+  // - array of strings (range)
+  // - nested arrays (chapters/verses)
+  //
+  // We'll flatten to an array of pasuk strings.
+  const flattened = flattenHebrewText(data.he);
+
+  // Sometimes Sefaria returns empty if it couldn't parse range; provide helpful message.
+  if (!flattened.length) {
+    throw new Error("No Hebrew text returned. Check your refs (e.g., 'Exodus 10:1' format) and try again.");
+  }
+
+  return {
+    rangeRef: data.ref || rangeRef,
+    pasukim: flattened
+  };
+}
+
+function flattenHebrewText(he) {
+  // Flatten strings / arrays / nested arrays into [pasukString, ...]
+  const out = [];
+  const walk = (node) => {
+    if (node == null) return;
+    if (typeof node === "string") {
+      const s = node.trim();
+      if (s) out.push(s);
+      return;
+    }
+    if (Array.isArray(node)) {
+      for (const item of node) walk(item);
+    }
+  };
+  walk(he);
+  return out;
+}
+
+// Render pasuk-by-pasuk tables (word row, emoji row)
+function renderPasukTables(pasukim, cfg) {
+  clearOutput();
+  const out = document.getElementById("out");
+  const wordsPerRow = 8;
+
+  pasukim.forEach((pasukText, idx) => {
+    const words = pasukText.split(/\s+/).filter(Boolean);
+
+    const emojis = words.map(w => {
+      const { taamName } = getFirstTaam(w);
+      if (!taamName) return cfg.DEFAULT ?? "";
+      return (cfg[taamName] ?? cfg.DEFAULT ?? "");
+    });
+
+    const wrap = document.createElement("div");
+    wrap.className = "pasuk";
+
+    const title = document.createElement("div");
+    title.className = "pasuk-title";
+    title.innerHTML = `<span><strong>Pasuk ${idx + 1}</strong></span><span class="small">${escapeHtml(pasukText.slice(0, 80))}${pasukText.length > 80 ? "…" : ""}</span>`;
+    wrap.appendChild(title);
+
+    const table = document.createElement("table");
+
+    for (let i = 0; i < words.length; i += wordsPerRow) {
+      const trWords = document.createElement("tr");
+      const trEmoji = document.createElement("tr");
+
+      const wordSlice = words.slice(i, i + wordsPerRow);
+      const emojiSlice = emojis.slice(i, i + wordsPerRow);
+
+      wordSlice.forEach(w => {
+        const td = document.createElement("td");
+        td.textContent = w;
+        trWords.appendChild(td);
+      });
+
+      emojiSlice.forEach(e => {
+        const td = document.createElement("td");
+        td.textContent = e;
+        trEmoji.appendChild(td);
+      });
+
+      table.appendChild(trWords);
+      table.appendChild(trEmoji);
+    }
+
+    wrap.appendChild(table);
+    out.appendChild(wrap);
+  });
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;" }[c]));
+}
+
+function buildCopyHtml() {
+  const out = document.getElementById("out");
+  const tables = out.querySelectorAll("table");
+  if (!tables.length) {
+    throw new Error("No tables to copy yet. Fetch and render first.");
+  }
+
+  let html = "<div>";
+  tables.forEach((table) => {
+    html += "<table style=\"width:100%;border-collapse:collapse;table-layout:fixed;direction:rtl;margin-bottom:12px;\">";
+    const rows = table.querySelectorAll("tr");
+    rows.forEach((row, rowIndex) => {
+      const isEmojiRow = rowIndex % 2 === 1;
+      html += "<tr>";
+      const cells = row.querySelectorAll("td");
+      cells.forEach((cell) => {
+        const baseStyle = "border:1px solid #9aa9b5;padding:6px 8px;vertical-align:top;word-break:break-word;";
+        const extraStyle = isEmojiRow
+          ? "text-align:center;font-size:12pt;"
+          : "font-family:'Times New Roman',serif;font-size:12pt;";
+        html += `<td style="${baseStyle}${extraStyle}">${escapeHtml(cell.textContent || "")}</td>`;
+      });
+      html += "</tr>";
+    });
+    html += "</table>";
+  });
+  html += "</div>";
+  return html;
+}
+
+function buildCopyText() {
+  const out = document.getElementById("out");
+  const tables = out.querySelectorAll("table");
+  if (!tables.length) {
+    throw new Error("No tables to copy yet. Fetch and render first.");
+  }
+
+  const lines = [];
+  tables.forEach((table, tableIndex) => {
+    const rows = table.querySelectorAll("tr");
+    rows.forEach((row) => {
+      const cells = Array.from(row.querySelectorAll("td")).map(td => td.textContent || "");
+      lines.push(cells.join("\t"));
+    });
+    if (tableIndex !== tables.length - 1) lines.push("");
+  });
+  return lines.join("\n");
+}
+
+async function copyTablesToClipboard() {
+  const html = buildCopyHtml();
+  const text = buildCopyText();
+
+  if (navigator.clipboard && window.ClipboardItem) {
+    const item = new ClipboardItem({
+      "text/html": new Blob([html], { type: "text/html" }),
+      "text/plain": new Blob([text], { type: "text/plain" })
+    });
+    await navigator.clipboard.write([item]);
+    return true;
+  }
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    await navigator.clipboard.writeText(text);
+    return false;
+  }
+
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  const ok = document.execCommand("copy");
+  document.body.removeChild(ta);
+  if (!ok) throw new Error("Copy failed.");
+  return false;
+}
+
+function setCopyMessage(msg) {
+  const el = document.getElementById("copyMsg");
+  if (!el) return;
+  el.textContent = msg;
+  if (!msg) return;
+  setTimeout(() => {
+    if (el.textContent === msg) el.textContent = "";
+  }, 2500);
+}
+
+// --- Default emoji config (edit freely)
+const DEFAULT_CONFIG = {
+  "DEFAULT": "",
+
+  // Your "Connector" group (example from earlier)
+  "Mahpach": "👉",
+  "Pashta": "👉",
+  "Munach": "👉",
+  "Zakef Katan": "👉",
+  "Mercha": "👉",
+  "Tipcha": "👉",
+
+  // Your "Fancy"
+  "Kadma": "👌",
+  "Darga": "👌",
+  "Tevir": "👌",
+  "Revii": "👌",
+  "Geresh": "👌",
+  "Gershayim": "👌",
+  "Azla": "👌", // Not a single Unicode taam in this mapping; kept here if you use another source/label.
+
+  // Your "Pause" (plus common pausal)
+  "Etnahta": "🤚",
+  "Sof Pasuk": "🤚",
+  "Segol": "🤚",
+  "Zarqa": "🤚",
+  "Zakef Gadol": "🤚",
+  "Shalshelet": "🤚"
+};
+
+// App state
+let currentPasukim = [];
+
+function resetConfig() {
+  document.getElementById("config").value = JSON.stringify(DEFAULT_CONFIG, null, 2);
+}
+
+async function onFetch() {
+  clearOutput();
+  const startRef = document.getElementById("startRef").value;
+  const endRef = document.getElementById("endRef").value;
+
+  setStatus("Fetching…", true);
+
+  try {
+    const { pasukim, rangeRef } = await fetchHebrewRange(startRef, endRef);
+    currentPasukim = pasukim;
+
+    let cfg = loadConfig(document.getElementById("config").value);
+    renderPasukTables(currentPasukim, cfg);
+
+    setStatus(`Loaded ${pasukim.length} pasukim from ${rangeRef}`);
+  } catch (e) {
+    document.getElementById("err").textContent = e.message || String(e);
+    setStatus("");
+  }
+}
+
+function onRenderCurrent() {
+  clearOutput();
+  try {
+    const cfg = loadConfig(document.getElementById("config").value);
+    if (!currentPasukim.length) {
+      document.getElementById("err").textContent = "No text loaded yet. Fetch a range first.";
+      return;
+    }
+    renderPasukTables(currentPasukim, cfg);
+  } catch (e) {
+    document.getElementById("err").textContent = e.message || String(e);
+  }
+}
+
+document.getElementById("fetchBtn").addEventListener("click", onFetch);
+document.getElementById("renderBtn").addEventListener("click", onRenderCurrent);
+document.getElementById("loadDefaultsBtn").addEventListener("click", () => { resetConfig(); });
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  try {
+    const rich = await copyTablesToClipboard();
+    setCopyMessage(rich ? "Copied tables to clipboard." : "Copied text to clipboard.");
+  } catch (e) {
+    setCopyMessage(e.message || "Copy failed.");
+  }
+});
+
+// Initialize defaults + example refs
+resetConfig();
+document.getElementById("startRef").value = "Exodus 10:1";
+document.getElementById("endRef").value = "Exodus 10:3";
+setStatus("Ready. Enter refs and click Fetch.");
+</script>
+</body>
+</html>
